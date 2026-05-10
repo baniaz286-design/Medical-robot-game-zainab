@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zainab's Medical Robot Web</title>
+    <style>
+        body { text-align: center; background: #f0f0f0; font-family: Arial; touch-action: none; }
+        canvas { background: white; border: 3px solid #333; display: block; margin: 10px auto; }
+        .controls { margin-top: 10px; }
+        button { padding: 15px 25px; font-size: 18px; margin: 5px; cursor: pointer; border-radius: 8px; border: none; background: #3498db; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Medical Robot Web Simulator</h2>
+    <p id="stat">Level: 1 | Score: 0</p>
+    <canvas id="gameCanvas" width="350" height="400"></canvas>
+    
+    <div class="controls">
+        <button onclick="move('up')">UP</button><br>
+        <button onclick="move('left')">LEFT</button>
+        <button onclick="move('down')">DOWN</button>
+        <button onclick="move('right')">RIGHT</button>
+    </div>
+    <br>
+    <button style="background: green;" onclick="playSong()">Play Ringtone 🎵</button>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        let rx = 20, ry = 20, level = 1, score = 0;
+
+        function draw() {
+            ctx.clearRect(0, 0, 350, 400);
+            // Robot
+            ctx.font = "30px Arial";
+            ctx.fillText("🤖", rx, ry + 30);
+            // Hospital
+            ctx.fillText("🏥", 280, 350);
+            // Obstacles
+            ctx.fillStyle = "red";
+            for(let i=0; i<level+1; i++) {
+                ctx.fillRect(100 + (i*40), (i*60)%200, 20, 100);
+            }
+        }
+
+        function move(dir) {
+            if(dir=='up') ry -= 20;
+            if(dir=='down') ry += 20;
+            if(dir=='left') rx -= 20;
+            if(dir=='right') rx += 20;
+            
+            // Check Goal
+            if(rx > 260 && ry > 320) {
+                level++; score += 100;
+                rx = 20; ry = 20;
+                document.getElementById("stat").innerText = `Level: ${level} | Score: ${score}`;
+            }
+            draw();
+        }
+
+        function playSong() {
+            // Mobile browser beep
+            const context = new AudioContext();
+            const osc = context.createOscillator();
+            osc.connect(context.destination);
+            osc.start();
+            osc.stop(context.currentTime + 0.5);
+            alert("Playing: Maula Mere Maula (Tune)");
+        }
+        draw();
+    </script>
+</body>
+</html>
